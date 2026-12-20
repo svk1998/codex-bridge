@@ -5,7 +5,8 @@
   "sources": [
    "codex_bridge/cli.py",
    "codex_bridge/server.py"
-  ]
+  ],
+  "body_sha": "df1d4b10519a"
  },
  "docs/architecture.md": {
   "title": "Architecture",
@@ -20,7 +21,8 @@
    "codex_bridge/tls.py",
    "codex_bridge/winproc.py",
    "pyproject.toml"
-  ]
+  ],
+  "body_sha": "ad523586d61e"
  },
  "docs/code-map.md": {
   "title": "Code map",
@@ -44,7 +46,8 @@
    "tests/test_fake_codex.py",
    "tests/test_network.py",
    "tests/test_server.py"
-  ]
+  ],
+  "body_sha": "5af4f525ec05"
  },
  "docs/configuration.md": {
   "title": "Configuration",
@@ -53,7 +56,8 @@
    ".env.example",
    "codex_bridge/cli.py",
    "codex_bridge/server.py"
-  ]
+  ],
+  "body_sha": "24800c01b4aa"
  },
  "docs/data-model.md": {
   "title": "Data model",
@@ -62,7 +66,8 @@
    "codex_bridge/cli.py",
    "codex_bridge/server.py",
    "codex_bridge/winproc.py"
-  ]
+  ],
+  "body_sha": "5ed3efaaa680"
  },
  "docs/features/apply-changes-locally.md": {
   "title": "Apply changes locally",
@@ -72,7 +77,8 @@
    "codex_bridge/packing.py",
    "tests/test_cli.py",
    "tests/test_e2e.py"
-  ]
+  ],
+  "body_sha": "5a9437645289"
  },
  "docs/features/network-access.md": {
   "title": "Network access and TLS",
@@ -84,7 +90,8 @@
    "codex_bridge/tls.py",
    "tests/test_e2e.py",
    "tests/test_network.py"
-  ]
+  ],
+  "body_sha": "ef5739d268e3"
  },
  "docs/features/README.md": {
   "title": "Features",
@@ -95,7 +102,8 @@
    "codex_bridge/packing.py",
    "codex_bridge/server.py",
    "codex_bridge/winproc.py"
-  ]
+  ],
+  "body_sha": "a3e997439243"
  },
  "docs/features/run-a-prompt.md": {
   "title": "Run a prompt",
@@ -107,7 +115,8 @@
    "codex_bridge/winproc.py",
    "tests/test_cli.py",
    "tests/test_server.py"
-  ]
+  ],
+  "body_sha": "76028c82d66d"
  },
  "docs/features/sessions-and-chat.md": {
   "title": "Sessions and chat",
@@ -117,7 +126,8 @@
    "codex_bridge/server.py",
    "tests/test_cli.py",
    "tests/test_server.py"
-  ]
+  ],
+  "body_sha": "feda439f0371"
  },
  "docs/features/timeouts-and-cancellation.md": {
   "title": "Timeouts and cancellation",
@@ -128,7 +138,8 @@
    "codex_bridge/winproc.py",
    "tests/test_e2e.py",
    "tests/test_server.py"
-  ]
+  ],
+  "body_sha": "5de0d56978ec"
  },
  "docs/features/workspaces-and-patches.md": {
   "title": "Workspaces and patches",
@@ -137,7 +148,8 @@
    "codex_bridge/packing.py",
    "codex_bridge/server.py",
    "tests/test_server.py"
-  ]
+  ],
+  "body_sha": "916b157556ad"
  },
  "docs/getting-started.md": {
   "title": "Getting started",
@@ -148,7 +160,8 @@
    "codex_bridge/server.py",
    "pyproject.toml",
    "tests/conftest.py"
-  ]
+  ],
+  "body_sha": "d9c9dcc0d43d"
  },
  "docs/glossary.md": {
   "title": "Glossary",
@@ -160,7 +173,8 @@
    "codex_bridge/tls.py",
    "codex_bridge/winproc.py",
    "tests/fake_codex.py"
-  ]
+  ],
+  "body_sha": "20241c426924"
  },
  "docs/how-to/add-a-cbridge-command.md": {
   "title": "Add a cbridge command",
@@ -168,7 +182,8 @@
   "sources": [
    "codex_bridge/cli.py",
    "tests/test_cli.py"
-  ]
+  ],
+  "body_sha": "f8d92c01b2c3"
  },
  "docs/how-to/add-a-server-setting.md": {
   "title": "Add a server setting",
@@ -177,7 +192,8 @@
    ".env.example",
    "codex_bridge/server.py",
    "tests/test_server.py"
-  ]
+  ],
+  "body_sha": "8d80d4f9ef6b"
  },
  "docs/how-to/add-an-endpoint.md": {
   "title": "Add an endpoint",
@@ -187,7 +203,8 @@
    "codex_bridge/server.py",
    "tests/test_network.py",
    "tests/test_server.py"
-  ]
+  ],
+  "body_sha": "d7f1fcf55835"
  },
  "docs/how-to/handle-a-new-codex-event.md": {
   "title": "Handle a new Codex event",
@@ -196,16 +213,19 @@
    "codex_bridge/render.py",
    "codex_bridge/server.py",
    "tests/fake_codex.py"
-  ]
+  ],
+  "body_sha": "7023f32718d2"
  },
  "docs/how-to/README.md": {
   "title": "How-to guides",
   "generated": true,
-  "sources": []
+  "sources": [],
+  "body_sha": "aae4427f6940"
  },
  "docs/README.md": {
   "title": "codex-bridge",
   "generated": true,
-  "sources": []
+  "sources": [],
+  "body_sha": "690968ca84af"
  }
 }
