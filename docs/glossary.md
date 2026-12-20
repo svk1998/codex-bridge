@@ -10,7 +10,7 @@
 | **Cumulative diff** | All changes in a workspace since upload, from `GET /v1/workspaces/{id}/diff` or `cbridge diff` | [`Bridge.cumulative_diff`](../codex_bridge/server.py#L633) |
 | **Diffstat** | `git diff --stat` of one run's patch, shown before the apply prompt | [`Bridge.snapshot_after`](../codex_bridge/server.py#L645) |
 | **Fake Codex** | `tests/fake_codex.py`, a stand-in CLI that prints JSONL; trigger words `edit`, `sleep`, `nap`, `fail`, `noisy` | [`fake_codex.py`](../tests/fake_codex.py) |
-| **Fingerprint** | SHA-256 of the server certificate, printed by the server at startup and by `cbridge login`, to compare by eye | [`fingerprint_der`](../codex_bridge/tls.py#L32) |
+| **Fingerprint** | SHA-256 of the server certificate, printed by the server at startup and by `cbridge login`, to compare by eye | [`fingerprint_der`](../codex_bridge/tls.py#L34) |
 | **Job Object** | Windows kernel object grouping Codex and every process it starts, so all die together | [`winproc.py`](../codex_bridge/winproc.py) |
 | **Patch** | `git diff --binary` between the pre-run and after-run commits, carried in `RunResult.patch` | [`RunResult`](../codex_bridge/server.py#L193) |
 | **Pre-run snapshot** | Commit made just before a run in a workspace; the start point of that run's patch | [`Bridge.snapshot_before`](../codex_bridge/server.py#L638) |

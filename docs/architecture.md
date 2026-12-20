@@ -74,7 +74,7 @@ client depends on httpx alone; the server's dependencies are the `server` extra.
 | HTTP server | FastAPI on uvicorn (Proactor event loop on Windows) | [`serve`](../codex_bridge/server.py#L906) |
 | Request models | pydantic v2 | [`RunRequest`](../codex_bridge/server.py#L180) |
 | HTTP client | httpx | [`Api`](../codex_bridge/cli.py#L130) |
-| Certificates | cryptography (EC P-256) | [`init_tls`](../codex_bridge/tls.py#L164) |
+| Certificates | cryptography (EC P-256) | [`init_tls`](../codex_bridge/tls.py#L172) |
 | Process trees | Windows Job Objects through ctypes | [`winproc.py`](../codex_bridge/winproc.py) |
 | Change tracking | git through subprocess | [`Bridge.git`](../codex_bridge/server.py#L569) |
 | Packaging | setuptools, console scripts `cbridge`, `cbridge-server` | [`pyproject.toml`](../pyproject.toml) |

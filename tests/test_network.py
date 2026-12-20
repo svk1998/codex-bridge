@@ -116,6 +116,14 @@ def test_key_readable_by_everyone_refused(certs):
                                 tls_cert=str(cert), tls_key=str(key)))
 
 
+def test_owner_rights_entry_accepted_when_owner_is_allowed(certs):
+    # GitHub's Windows runners leave an OWNER RIGHTS (S-1-3-4) entry on new files. It
+    # grants access to the file's owner, which here is the current user.
+    _, key, _ = certs
+    subprocess.run(["icacls", str(key), "/grant", "*S-1-3-4:R"], check=True, capture_output=True)
+    assert tls.key_acl_problems(key) == []
+
+
 def test_server_process_refuses_short_token(tmp_path):
     env = {"SYSTEMROOT": "C:\\Windows", "BRIDGE_TOKEN": "short", "CODEX_BIN": str(FAKE_CODEX),
            "BRIDGE_WORKSPACE_ROOT": str(tmp_path)}

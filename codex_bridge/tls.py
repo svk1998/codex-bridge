@@ -17,6 +17,8 @@ CERT_DAYS = 825
 # Accounts allowed to hold access to the private key besides the current user.
 SYSTEM_SID = "S-1-5-18"
 ADMINISTRATORS_SID = "S-1-5-32-544"
+# Grants access to whoever owns the file, so it is judged by the owner's SID.
+OWNER_RIGHTS_SID = "S-1-3-4"
 WELL_KNOWN = {
     "S-1-1-0": "Everyone",
     "S-1-5-11": "Authenticated Users",
@@ -48,6 +50,7 @@ _advapi32 = ctypes.WinDLL("advapi32", use_last_error=True)
 _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 
 SE_FILE_OBJECT = 1
+OWNER_SECURITY_INFORMATION = 0x1
 DACL_SECURITY_INFORMATION = 0x4
 TOKEN_QUERY = 0x8
 TokenUser = 1
@@ -117,9 +120,11 @@ def current_user_sid() -> str:
 def key_acl_problems(path: str | Path) -> list[str]:
     """Accounts other than the current user, SYSTEM and Administrators that the
     file's DACL grants any access to. An empty list means the key is locked down."""
-    pdacl, psd = _PVOID(), _PVOID()
-    rc = _advapi32.GetNamedSecurityInfoW(str(path), SE_FILE_OBJECT, DACL_SECURITY_INFORMATION,
-                                         None, None, ctypes.byref(pdacl), None, ctypes.byref(psd))
+    powner, pdacl, psd = _PVOID(), _PVOID(), _PVOID()
+    rc = _advapi32.GetNamedSecurityInfoW(str(path), SE_FILE_OBJECT,
+                                         OWNER_SECURITY_INFORMATION | DACL_SECURITY_INFORMATION,
+                                         ctypes.byref(powner), None, ctypes.byref(pdacl), None,
+                                         ctypes.byref(psd))
     if rc != 0:
         raise ctypes.WinError(rc)
     try:
@@ -130,6 +135,9 @@ def key_acl_problems(path: str | Path) -> list[str]:
                                            AclSizeInformation):
             raise ctypes.WinError(ctypes.get_last_error())
         allowed = {current_user_sid(), SYSTEM_SID, ADMINISTRATORS_SID}
+        owner = _sid_string(powner.value)
+        if owner in allowed:
+            allowed.add(OWNER_RIGHTS_SID)
         problems = []
         for i in range(info.AceCount):
             pace = _PVOID()

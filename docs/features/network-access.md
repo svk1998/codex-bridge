@@ -29,7 +29,7 @@ message when:
 4. the host is not loopback and the allowlist is empty, or TLS files are not set;
 5. a TLS file cannot be read, or the key's access list grants anyone other than the
    current user, SYSTEM and Administrators
-   ([`key_acl_problems`](../../codex_bridge/tls.py#L117)).
+   ([`key_acl_problems`](../../codex_bridge/tls.py#L120)).
 
 It then prints the URL, the allowlist and the certificate's SHA-256 fingerprint, and runs
 uvicorn with `proxy_headers=False`.
@@ -42,10 +42,10 @@ address. Proxy headers are never read. Behind it,
 `/v1` route with `secrets.compare_digest`.
 
 **Certificates** — `cbridge-server init-tls --ip <addr>`
-([`init_tls`](../../codex_bridge/tls.py#L164)) writes a self-signed EC P-256 certificate
+([`init_tls`](../../codex_bridge/tls.py#L172)) writes a self-signed EC P-256 certificate
 with the IP as subjectAltName, valid 825 days, to `%APPDATA%\codex-bridge\tls`, and locks
 the key with `icacls /inheritance:r /grant:r *<your SID>:F`
-([`lock_to_current_user`](../../codex_bridge/tls.py#L152)).
+([`lock_to_current_user`](../../codex_bridge/tls.py#L160)).
 
 **Client side** — `cbridge login --ca-cert cert.pem`
 ([`cmd_login`](../../codex_bridge/cli.py#L557)) copies the certificate to
@@ -64,9 +64,12 @@ server's. From then on [`Api`](../../codex_bridge/cli.py#L130) trusts only that 
 ## Key logic and rules
 
 - **The ACL check reads the real DACL**, not `icacls` output (which is localized):
-  [`key_acl_problems`](../../codex_bridge/tls.py#L117) walks the access-allowed entries
+  [`key_acl_problems`](../../codex_bridge/tls.py#L120) walks the access-allowed entries
   with `GetNamedSecurityInfoW`/`GetAce`, skips inherit-only entries, and reports every SID
-  besides yours, `S-1-5-18` and `S-1-5-32-544`. A missing DACL counts as Everyone.
+  besides yours, `S-1-5-18` and `S-1-5-32-544`. An OWNER RIGHTS entry (`S-1-3-4`, which
+  some machines, such as GitHub's Windows runners, add to new files) is judged by the
+  file's owner: accepted when the owner is one of those three. A missing DACL counts as
+  Everyone.
 - **The certificate passes strict X.509 checking** (Python 3.13's default): it carries
   `BasicConstraints(ca=False)`, key usage, `serverAuth`, and subject/authority key ids.
 - **The client never trusts the Windows certificate store** and has no option to skip
