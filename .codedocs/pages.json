@@ -1,0 +1,211 @@
+{
+ "docs/api.md": {
+  "title": "API",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "codex_bridge/server.py"
+  ]
+ },
+ "docs/architecture.md": {
+  "title": "Architecture",
+  "generated": true,
+  "sources": [
+   ".github/workflows/ci.yml",
+   "codex_bridge/cli.py",
+   "codex_bridge/netguard.py",
+   "codex_bridge/packing.py",
+   "codex_bridge/render.py",
+   "codex_bridge/server.py",
+   "codex_bridge/tls.py",
+   "codex_bridge/winproc.py",
+   "pyproject.toml"
+  ]
+ },
+ "docs/code-map.md": {
+  "title": "Code map",
+  "generated": true,
+  "sources": [
+   ".env.example",
+   "codex_bridge/__init__.py",
+   "codex_bridge/cli.py",
+   "codex_bridge/netguard.py",
+   "codex_bridge/packing.py",
+   "codex_bridge/render.py",
+   "codex_bridge/server.py",
+   "codex_bridge/tls.py",
+   "codex_bridge/winproc.py",
+   "pyproject.toml",
+   "tests/conftest.py",
+   "tests/fake_codex.cmd",
+   "tests/fake_codex.py",
+   "tests/test_cli.py",
+   "tests/test_e2e.py",
+   "tests/test_fake_codex.py",
+   "tests/test_network.py",
+   "tests/test_server.py"
+  ]
+ },
+ "docs/configuration.md": {
+  "title": "Configuration",
+  "generated": true,
+  "sources": [
+   ".env.example",
+   "codex_bridge/cli.py",
+   "codex_bridge/server.py"
+  ]
+ },
+ "docs/data-model.md": {
+  "title": "Data model",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "codex_bridge/server.py",
+   "codex_bridge/winproc.py"
+  ]
+ },
+ "docs/features/apply-changes-locally.md": {
+  "title": "Apply changes locally",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "codex_bridge/packing.py",
+   "tests/test_cli.py",
+   "tests/test_e2e.py"
+  ]
+ },
+ "docs/features/network-access.md": {
+  "title": "Network access and TLS",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "codex_bridge/netguard.py",
+   "codex_bridge/server.py",
+   "codex_bridge/tls.py",
+   "tests/test_e2e.py",
+   "tests/test_network.py"
+  ]
+ },
+ "docs/features/README.md": {
+  "title": "Features",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "codex_bridge/netguard.py",
+   "codex_bridge/packing.py",
+   "codex_bridge/server.py",
+   "codex_bridge/winproc.py"
+  ]
+ },
+ "docs/features/run-a-prompt.md": {
+  "title": "Run a prompt",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "codex_bridge/render.py",
+   "codex_bridge/server.py",
+   "codex_bridge/winproc.py",
+   "tests/test_cli.py",
+   "tests/test_server.py"
+  ]
+ },
+ "docs/features/sessions-and-chat.md": {
+  "title": "Sessions and chat",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "codex_bridge/server.py",
+   "tests/test_cli.py",
+   "tests/test_server.py"
+  ]
+ },
+ "docs/features/timeouts-and-cancellation.md": {
+  "title": "Timeouts and cancellation",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "codex_bridge/server.py",
+   "codex_bridge/winproc.py",
+   "tests/test_e2e.py",
+   "tests/test_server.py"
+  ]
+ },
+ "docs/features/workspaces-and-patches.md": {
+  "title": "Workspaces and patches",
+  "generated": true,
+  "sources": [
+   "codex_bridge/packing.py",
+   "codex_bridge/server.py",
+   "tests/test_server.py"
+  ]
+ },
+ "docs/getting-started.md": {
+  "title": "Getting started",
+  "generated": true,
+  "sources": [
+   ".env.example",
+   ".github/workflows/ci.yml",
+   "codex_bridge/server.py",
+   "pyproject.toml",
+   "tests/conftest.py"
+  ]
+ },
+ "docs/glossary.md": {
+  "title": "Glossary",
+  "generated": true,
+  "sources": [
+   "codex_bridge/netguard.py",
+   "codex_bridge/packing.py",
+   "codex_bridge/server.py",
+   "codex_bridge/tls.py",
+   "codex_bridge/winproc.py",
+   "tests/fake_codex.py"
+  ]
+ },
+ "docs/how-to/add-a-cbridge-command.md": {
+  "title": "Add a cbridge command",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "tests/test_cli.py"
+  ]
+ },
+ "docs/how-to/add-a-server-setting.md": {
+  "title": "Add a server setting",
+  "generated": true,
+  "sources": [
+   ".env.example",
+   "codex_bridge/server.py",
+   "tests/test_server.py"
+  ]
+ },
+ "docs/how-to/add-an-endpoint.md": {
+  "title": "Add an endpoint",
+  "generated": true,
+  "sources": [
+   "codex_bridge/cli.py",
+   "codex_bridge/server.py",
+   "tests/test_network.py",
+   "tests/test_server.py"
+  ]
+ },
+ "docs/how-to/handle-a-new-codex-event.md": {
+  "title": "Handle a new Codex event",
+  "generated": true,
+  "sources": [
+   "codex_bridge/render.py",
+   "codex_bridge/server.py",
+   "tests/fake_codex.py"
+  ]
+ },
+ "docs/how-to/README.md": {
+  "title": "How-to guides",
+  "generated": true,
+  "sources": []
+ },
+ "docs/README.md": {
+  "title": "codex-bridge",
+  "generated": true,
+  "sources": []
+ }
+}

@@ -1,0 +1,108 @@
+<!-- codedocs:generated -->
+# Sessions and chat
+
+A session is one Codex conversation. `cbridge ask -r` continues the last one (or a given
+id), `cbridge chat` holds a conversation in a loop, and `cbridge sessions` lists them. The
+server resumes the Codex session with `codex exec resume` in the same folder, so Codex keeps
+its context and its files.
+
+## How it works
+
+```mermaid
+sequenceDiagram
+  participant C as cli.py
+  participant B as Bridge
+  participant S as sessions.json
+  participant X as codex exec resume
+  C->>B: RunRequest with session_id
+  B->>S: get(session_id)
+  S-->>B: workdir, workspace_id
+  B->>X: exec -s .. -C folder resume .. id -
+  X-->>B: thread.started (same id)
+  B->>S: upsert, then turns + 1
+  B-->>C: result
+```
+
+1. `-r` without an id resumes the `last_session` from the client's `state.json`
+   ([`cmd_ask`](../../codex_bridge/cli.py#L469)). A `-r` value that is not a UUID is taken as
+   the prompt, so `cbridge ask -r "now add a test"` works
+   ([`fix_resume_arg`](../../codex_bridge/cli.py#L461)).
+2. For a known session the client also restores the local folder and workspace id it
+   remembered, and defaults the sandbox to `workspace-write` when there is a workspace.
+3. On the server, [`Bridge.choose_folder`](../../codex_bridge/server.py#L342) reuses the
+   session's workspace if it still exists, else its `workdir` if that is still inside an
+   allowed root, else a fresh scratch folder.
+4. [`Bridge.build_args`](../../codex_bridge/server.py#L368) inserts `resume` after `-s` and
+   `-C` (those exist only at the `exec` level) and puts the session id before the final `-`.
+5. [`Bridge.apply_event`](../../codex_bridge/server.py#L396) stores the record on
+   `thread.started`; [`Bridge._finish`](../../codex_bridge/server.py#L555) increments `turns`
+   and sets `last_status` after every turn, including cancelled ones.
+
+`cbridge chat` ([`cmd_chat`](../../codex_bridge/cli.py#L498)) runs the same request in a
+loop, reading prompts from stdin. `/new` forgets the session id (the uploaded workspace is
+kept), `/session` prints it, `/diff` prints the workspace's cumulative patch, `/exit` or
+end of input quits. Each turn's patch goes through the same apply step as `ask`.
+
+## Files involved
+
+| File | Role in this feature |
+|---|---|
+| [`cli.py`](../../codex_bridge/cli.py) | `-r` handling, the chat loop, `sessions` table, `state.json` |
+| [`server.py`](../../codex_bridge/server.py) | [`SessionStore`](../../codex_bridge/server.py#L248), folder reuse, `resume` command line |
+
+## Key logic and rules
+
+- **Session ids must be UUID-shaped** (`^[0-9a-fA-F-]{36}$`) or the server answers 400
+  before Codex starts; ids are stored lower-case.
+- **The title is the first 80 characters of the first prompt.** It is kept in
+  `sessions.json` on the server's disk (not in logs).
+- **A workspace sticks to its session.** `_finish` keeps the first workspace id it saw for
+  the session, so later `-r` runs land in the same workspace and their patches build on
+  each other.
+- **Turn counting does not depend on success**: failed, timed-out and cancelled turns
+  count too.
+- **Sessions are listed newest first** by `last_used`
+  ([`SessionStore.list`](../../codex_bridge/server.py#L273)).
+
+> ⚠️ **Unclear:** When a session's workspace is deleted with `cbridge clean`, its record keeps the old `workspace_id` and later `-r` runs silently fall back to a fresh scratch folder.
+> Codex then resumes the conversation without the files it was working on.
+
+## Data
+
+- **Server:** one record per session in `sessions.json` — see
+  [Data model](../data-model.md#sessionsjson).
+- **Client:** `state.json` maps each session id to its workspace id and local folder, plus
+  `last_session` — see [Data model](../data-model.md#client-files).
+
+## Configuration
+
+No settings specific to sessions. Codex's own session files live in the server user's
+`%USERPROFILE%\.codex`, which is why the server must run as the user who ran `codex login`.
+
+## Where to change things
+
+- **Change how a resumed run picks its folder** → `Bridge.choose_folder`.
+- **Add a field to the session record** → `SessionStore.upsert` callers in `apply_event`
+  and `_finish`; the `sessions` table in [`cmd_sessions`](../../codex_bridge/cli.py#L594).
+- **Add a chat slash command** → the `if text == ...` chain in `cmd_chat`.
+
+## Tests
+
+[`test_resume`](../../tests/test_server.py#L69) checks the same id, same folder and
+`turns == 2`; [`test_cumulative_diff_and_resume_reuses_workspace`](../../tests/test_server.py#L389)
+checks that a resumed run lands in the session's workspace.
+[`test_resume_and_sessions`](../../tests/test_cli.py#L167) covers `-r` with and without an
+id and the table; [`test_chat`](../../tests/test_cli.py#L280) covers the chat loop and its
+slash commands.
+
+## Related
+
+- [Run a prompt](run-a-prompt.md)
+- [Workspaces and patches](workspaces-and-patches.md)
+- [API: GET /v1/sessions](../api.md#get-v1sessions)
+
+<!-- codedocs:footer:start -->
+
+---
+<sub>Generated by code-to-docs from a non-git tree on 2026-12-20. Remove the <code>codedocs:generated</code> marker at the top to stop regeneration of this page.</sub>
+<!-- codedocs:footer:end -->
