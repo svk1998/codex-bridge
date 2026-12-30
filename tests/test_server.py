@@ -96,6 +96,23 @@ def test_failure(live):
     assert res["error"] == "fake failure"
 
 
+def test_warning_event_does_not_fail_a_successful_run(live):
+    """Codex 0.180 reports deprecated config as a top-level `error` event, then runs fine."""
+    with live.client() as c:
+        res = c.post("/v1/runs", json={"prompt": "warn please"}).json()
+    assert res["status"] == "completed"
+    assert res["message"] == "echo: warn please"
+    assert res["error"] is None
+    assert res["warnings"] == ["`[features].multi_agent` is deprecated."]
+
+
+def test_error_event_explains_a_run_that_then_fails(live):
+    with live.client() as c:
+        res = c.post("/v1/runs", json={"prompt": "warn and die"}).json()
+    assert res["status"] == "failed"
+    assert res["error"] == "`[features].multi_agent` is deprecated."
+
+
 def test_noisy_stderr_does_not_block(live):
     with live.client() as c:
         res = c.post("/v1/runs", json={"prompt": "noisy"}).json()

@@ -83,6 +83,7 @@ Response: `application/x-ndjson`, one message per line, in this order:
 `result` ([`RunResult`](../codex_bridge/server.py#L193)) has `status` (`completed`,
 `failed`, `timeout`, `cancelled`), `session_id`, `workspace_id`, `message` (last agent
 message), `commands` (command, exit code, status), `file_changes`, `usage`, `error`,
+`warnings` (non-fatal `error` events, such as Codex notices about deprecated config),
 `duration_s`, `patch` and `diffstat` (workspaces only, `null` when nothing changed).
 
 | Status | When |

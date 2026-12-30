@@ -91,7 +91,7 @@ Every endpoint except `/health` requires `Authorization: Bearer <token>`, compar
 | `timeout` | int, at least 10 | `BRIDGE_TIMEOUT` | Capped at `BRIDGE_MAX_TIMEOUT`. |
 | `output_schema` | JSON object | none | Written to a temp file, passed as `--output-schema`. |
 | `images` | list of `{name, data_b64}` | empty | Decoded to temp files, passed as `-i`. |
-**RunResult:** `status` (`completed`, `failed`, `timeout`, `cancelled`), `session_id`, `workspace_id`, `message` (the last agent message), `commands` (command, exit code, status), `file_changes`, `usage`, `error`, `duration_s`, `patch`, `diffstat`.
+**RunResult:** `status` (`completed`, `failed`, `timeout`, `cancelled`), `session_id`, `workspace_id`, `message` (the last agent message), `commands` (command, exit code, status), `file_changes`, `usage`, `error`, `warnings`, `duration_s`, `patch`, `diffstat`.
 **Stream messages,** one JSON object per line, in this order:
 1. `{"type":"queued","position":n}`
 2. `{"type":"started","workdir":…,"workspace_id":…,"sandbox":…}`
@@ -125,9 +125,10 @@ The trailing `-` tells Codex to read the prompt from stdin. Write the prompt, th
 | `item.completed`, item type `agent_message` | Append its `text`; `message` = the last one. |
 | `item.completed`, item type `command_execution` | Append `command`, `exit_code`, `status` to `commands`. |
 | `item.completed`, item type `file_change` | Extend `file_changes` with the item’s `changes`. |
-| `item.completed`, item type `error` | Set `error`. |
+| `item.completed`, item type `error` | Add to `warnings`. |
 | `turn.completed` | Set `usage`. |
-| `turn.failed`, `error` | Set `error` from the event’s message. |
+| `turn.failed` | Set `error` from the event’s message. |
+| `error` | Add to `warnings`: Codex also emits it for notices it recovers from (deprecated config). The run fails only on a non-zero exit or `turn.failed`; then the last warning explains it if no `error` is set. |
 The final status is `completed` on exit code 0 with no error, otherwise `failed`, using the last stderr line when no event gave an error.
 **Queue, timeout and cancel**
 - An `asyncio.Semaphore(BRIDGE_MAX_CONCURRENT)` gates runs, and a per-folder lock stops two runs from touching the same folder. Send `queued` before waiting on them.
@@ -276,6 +277,8 @@ Trigger words in the prompt change its behavior: `sleep` waits 60 seconds (timeo
 | Cancel | Close the stream mid-run | Fake process and its children gone (check with tasklist) |
 | Queue | Two runs at once with `MAX_CONCURRENT=1` | Second shows `queued` and starts after the first ends |
 | Failure | `fail` | `failed`, `error` set |
+| Notice, then success | `warn` | `completed`, `warnings` set, `error` null |
+| Notice, then exit 1 | `warn` + `die` | `failed`, `error` = the notice |
 | Startup | Short token; non-loopback host | Refuses to start with a clear message |
 | CLI | `echo ctx | cbridge ask "q"` | Prompt contains a `<stdin>` block; stdout holds only the answer |
 | CLI | `ask -u dir "edit" --apply` | Local files changed; exit 0 |
