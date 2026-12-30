@@ -199,6 +199,9 @@ class RunResult:
     file_changes: list[dict] = field(default_factory=list)
     usage: dict | None = None
     error: str | None = None
+    # Non-fatal `error` events (e.g. Codex reporting deprecated config). They explain a
+    # failure only if the run then fails.
+    warnings: list[str] = field(default_factory=list)
     duration_s: float = 0.0
     patch: str | None = None
     diffstat: str | None = None
@@ -417,12 +420,17 @@ class Bridge:
             elif itype == "file_change":
                 result.file_changes.extend(item.get("changes") or [])
             elif itype == "error":
-                result.error = item.get("message") or "codex reported an error"
+                result.warnings.append(item.get("message") or "codex reported an error")
         elif kind == "turn.completed":
             result.usage = ev.get("usage")
-        elif kind in ("turn.failed", "error"):
+        elif kind == "turn.failed":
             err = ev.get("error") if isinstance(ev.get("error"), dict) else {}
             result.error = ev.get("message") or err.get("message") or "codex reported an error"
+        elif kind == "error":
+            # Codex also uses this for notices it recovers from; the exit code decides.
+            err = ev.get("error") if isinstance(ev.get("error"), dict) else {}
+            result.warnings.append(
+                ev.get("message") or err.get("message") or "codex reported an error")
 
     # ---- the run
 
@@ -527,7 +535,8 @@ class Bridge:
                 result.status = "completed"
             else:
                 result.status = "failed"
-                result.error = result.error or _last_line(bytes(tail)) or f"codex exited with code {rc}"
+                result.error = (result.error or (result.warnings[-1] if result.warnings else None)
+                                or _last_line(bytes(tail)) or f"codex exited with code {rc}")
         except TimeoutError:
             if proc:
                 proc.kill()

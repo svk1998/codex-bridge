@@ -8,7 +8,9 @@ Accepts the same argument shape as the real CLI:
 reads the prompt from stdin and prints JSONL events. Trigger words in the
 prompt: `edit` (with workspace-write) changes files, `sleep` waits 60 s while a
 child process runs, `nap` waits 2 s, `fail` emits turn.failed and exits 1,
-`noisy` writes 1 MB to stderr.
+`noisy` writes 1 MB to stderr, `warn` emits a top-level `error` event (as Codex
+0.180 does for deprecated config) and then finishes normally, `die` exits 1 right
+after that event without a turn.failed.
 """
 
 import json
@@ -108,6 +110,11 @@ def main():
         for _ in range(1024):
             sys.stderr.write(chunk)
         sys.stderr.flush()
+
+    if "warn" in prompt:
+        emit({"type": "error", "message": "`[features].multi_agent` is deprecated."})
+        if "die" in prompt:
+            sys.exit(1)
 
     if "fail" in prompt:
         sys.stderr.write("fake codex failing\n")
